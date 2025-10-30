@@ -1,0 +1,185 @@
+{% extends 'admin/admin_base.html' %}
+{% block content %}
+<div class="page-wrapper">
+  <div class="content">
+    <div class="row">
+      <div class="col-sm-12">
+        <h4 class="page-title">Add Doctor</h4>
+      </div>
+    </div>
+
+    <!-- Message Placeholder -->
+    <div id="messageContainer"></div>
+
+    <div class="row">
+      <div class="col-lg-12">
+        <form id="doctorForm" novalidate>
+          <div class="row">
+            <!-- Left Column -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Name</label>
+                <input type="text" name="name" class="form-control">
+                <div class="text-danger error" id="nameError"></div>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="text" name="email" class="form-control">
+                <div class="text-danger error" id="emailError"></div>
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control">
+                <div class="text-danger error" id="passwordError"></div>
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="text" name="phone" class="form-control">
+                <div class="text-danger error" id="phoneError"></div>
+              </div>
+              <div class="form-group">
+                <label>Gender</label>
+                <select name="gender" class="form-control">
+                  <option value="" selected disabled>Select</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+                <div class="text-danger error" id="genderError"></div>
+              </div>
+              <div class="form-group">
+                <label>Qualification</label>
+                <input type="text" name="qualification" class="form-control">
+                <div class="text-danger error" id="qualificationError"></div>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-md-6">
+
+              <div class="form-group">
+  <label>Department</label>
+  <select name="department_id" class="form-control">
+    <option value="" disabled selected>Select Department</option>
+    {% for dept in departments %}
+      <option value="{{ dept.department_id }}">{{ dept.name }}</option>
+    {% endfor %}
+  </select>
+  <div class="text-danger error" id="department_idError"></div>
+</div>
+
+              <div class="form-group">
+                <label>Specialization</label>
+                <input type="text" name="specialization" class="form-control">
+                <div class="text-danger error" id="specializationError"></div>
+              </div>
+              <div class="form-group">
+                <label>Experience</label>
+                <input type="number" name="experience" class="form-control">
+                <div class="text-danger error" id="experienceError"></div>
+              </div>
+              <div class="form-group">
+                <label>Address</label>
+                <textarea name="address" class="form-control" rows="2"></textarea>
+                <div class="text-danger error" id="addressError"></div>
+              </div>
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" name="city" class="form-control">
+                <div class="text-danger error" id="cityError"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <button type="submit" class="btn btn-primary">Add Doctor</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById("doctorForm");
+const touchedFields = new Set();
+
+const fields = [
+  { name: 'name', validate: v => /^[a-zA-Z\s]{2,}$/.test(v), error: "Only letters and spaces (min 2 characters)" },
+  { name: 'email', validate: v => /^\S+@\S+\.\S+$/.test(v), error: "Invalid email address" },
+  { name: 'password', validate: v => v.length >= 6, error: "Minimum 6 characters required" },
+  { name: 'phone', validate: v => /^\d{10}$/.test(v), error: "Enter 10-digit phone" },
+  { name: 'gender', validate: v => v !== "", error: "Select gender" },
+  { name: 'qualification', validate: v => v.length >= 2, error: "Minimum 2 characters" },
+  { name: 'specialization', validate: v => v.length >= 2, error: "Minimum 2 characters" },
+  { name: 'experience', validate: v => v !== "" && !isNaN(v) && Number(v) >= 0, error: "Enter valid experience" },
+  { name: 'address', validate: v => v.length >= 10, error: "Minimum 10 characters" },
+  { name: 'city', validate: v => /^[a-zA-Z\s]{2,}$/.test(v), error: "Only letters allowed" },
+];
+
+fields.forEach(f => {
+  const input = form[f.name];
+  if (!input) return;
+  input.addEventListener("focus", () => touchedFields.add(f.name));
+  input.addEventListener("input", () => {
+    if (touchedFields.has(f.name)) validateField(f);
+  });
+});
+
+function validateField(field) {
+  const input = form[field.name];
+  const value = input.value.trim();
+  const isValid = field.validate(value);
+  const errorDiv = document.getElementById(field.name + "Error");
+  errorDiv.textContent = isValid ? "" : field.error;
+  input.classList.toggle("is-invalid", !isValid);
+}
+
+form.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  let firstInvalid = null;
+  let isFormValid = true;
+
+  fields.forEach(field => {
+    const input = form[field.name];
+    const value = input.value.trim();
+    const isValid = field.validate(value);
+
+    const showError = touchedFields.has(field.name) || value !== "";
+
+    if (!isValid) {
+      if (showError) {
+        document.getElementById(field.name + "Error").textContent = field.error;
+        input.classList.add("is-invalid");
+      }
+      if (!firstInvalid) firstInvalid = input;
+      isFormValid = false;
+    } else {
+      document.getElementById(field.name + "Error").textContent = "";
+      input.classList.remove("is-invalid");
+    }
+  });
+
+  if (!isFormValid) {
+    if (firstInvalid) firstInvalid.focus();
+    return;
+  }
+
+  const formData = new FormData(form);
+  const jsonData = Object.fromEntries(formData.entries());
+
+  const res = await fetch("/admin/admin_add_doctor", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(jsonData)
+  });
+
+  const data = await res.json();
+  const msgBox = document.getElementById("messageContainer");
+  msgBox.innerHTML = `<div class="alert alert-${data.success ? 'success' : 'danger'}">${data.message}</div>`;
+  if (data.success) form.reset();
+});
+</script>
+{% endblock %}

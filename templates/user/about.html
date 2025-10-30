@@ -1,0 +1,140 @@
+{% extends "user/base.html" %}
+{% block content %}
+
+<!-- AOS Animation Library -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<section class="py-5 bg-light">
+  <div class="container">
+
+    <!-- Title -->
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="fw-bold display-5">About <span class="text-primary">CityCare Hospital</span></h2>
+      <p class="lead text-muted">Committed to care. Dedicated to healing. <br>Your health, our mission.</p>
+      <hr class="w-25 mx-auto border-primary">
+    </div>
+
+    <!-- History -->
+    <div class="row mb-5 align-items-center">
+      <div class="col-lg-6 mb-4" data-aos="fade-right">
+        <img src="{{ url_for('static', filename='user_assets/assets/img/hospital_front.jpg') }}"
+             alt="CityCare Hospital"
+             class="img-fluid rounded-4 shadow"
+             style="max-height: 480px; object-fit: cover; width: 100%;">
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <h3 class="fw-semibold mb-3 text-primary">Our History</h3>
+        <p class="text-justify">
+          Established in 1995, <strong>CityCare Hospital</strong> began its journey as a modest 10-bed community clinic with one core goal: to provide quality and ethical healthcare to all segments of society. Back then, in a time when access to affordable healthcare was a major challenge, our founders envisioned a hospital that could treat everyone with dignity—regardless of financial status.
+        </p>
+        <p class="text-justify">
+          Over the years, CityCare has grown from a small clinic to a 500-bed tertiary care institution. In the early 2000s, we introduced our first diagnostics lab and specialized outpatient departments. By 2005, we became one of the few in the region to adopt Electronic Medical Records (EMR), setting new standards for patient safety and data management.
+        </p>
+        <p class="text-justify">
+          Our evolution continued with the establishment of dedicated cardiac, oncology, and trauma units. We were among the pioneers in robotic-assisted surgeries and launched telemedicine programs to bridge healthcare gaps in rural areas. 
+        </p>
+        <p class="text-justify">
+          Today, with over 1 million patients treated, CityCare stands as a beacon of excellence, combining modern medical practices with compassionate care. Our story is still being written—with every heartbeat we heal.
+        </p>
+      </div>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="row mb-5">
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <h4 class="fw-bold text-success mb-3">Our Mission</h4>
+        <p class="text-justify">
+          Our mission is to provide world-class healthcare services that are accessible, affordable, and rooted in compassion. We aim to empower lives by offering cutting-edge treatments, personalized care, and a human touch. At CityCare, we do not just treat illnesses—we treat people with empathy and unwavering commitment.
+        </p>
+      </div>
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <h4 class="fw-bold text-info mb-3">Our Vision</h4>
+        <p class="text-justify">
+          We envision a future where every individual, regardless of location or economic background, can access the highest quality of healthcare. CityCare aspires to become a globally respected institution known for innovation, integrity, and patient-centered care.
+        </p>
+      </div>
+    </div>
+
+    <!-- Core Values -->
+    <div class="row text-center mb-5">
+      <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="100">
+        <div class="p-4 border rounded bg-white shadow-sm h-100">
+          <i class="bi bi-heart-pulse-fill display-4 text-danger mb-3"></i>
+          <h5 class="fw-bold">Compassionate Care</h5>
+          <p class="text-muted">We believe healing starts with empathy. Every patient is treated with dignity, respect, and deep compassion throughout their journey.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="200">
+        <div class="p-4 border rounded bg-white shadow-sm h-100">
+          <i class="bi bi-hospital-fill display-4 text-primary mb-3"></i>
+          <h5 class="fw-bold">Modern Facilities</h5>
+          <p class="text-muted">Our infrastructure includes smart ICUs, robotic surgery theaters, and modular operation rooms designed for world-class treatment.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="300">
+        <div class="p-4 border rounded bg-white shadow-sm h-100">
+          <i class="bi bi-award-fill display-4 text-success mb-3"></i>
+          <h5 class="fw-bold">Expert Team</h5>
+          <p class="text-muted">Our staff includes some of the most experienced doctors, nurses, and specialists dedicated to clinical excellence.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leadership -->
+    <div class="row align-items-center mb-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <h3 class="fw-bold text-primary mb-3">Leadership & Governance</h3>
+        <p class="text-justify">
+          Our leadership team is composed of seasoned professionals from medical, administrative, and corporate backgrounds. Their vision guides CityCare towards global benchmarks of excellence. 
+        </p>
+        <p class="text-justify">
+          Transparent governance, ethical operations, and patient-first strategies are embedded in every decision. Regular audits and accreditations ensure we remain aligned with the highest standards.
+        </p>
+        <p class="text-justify">
+          Each department is independently managed by specialists ensuring both accountability and excellence. With a shared purpose, we transform lives every single day.
+        </p>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <img src="{{ url_for('static', filename='user_assets/assets/img/hospital_team.jpg') }}"
+             alt="Leadership Team"
+             class="img-fluid rounded-4 shadow"
+             style="max-height: 480px; object-fit: cover; width: 100%;">
+      </div>
+    </div>
+
+    <!-- Technology -->
+    <div class="row align-items-center mb-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <img src="{{ url_for('static', filename='user_assets/assets/img/hospital_tech.jpg') }}"
+             alt="Technology"
+             class="img-fluid rounded-4 shadow"
+             style="max-height: 480px; object-fit: cover; width: 100%;">
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <h3 class="fw-bold text-primary mb-3">Technology & Innovation</h3>
+        <p class="text-justify">
+          CityCare Hospital leads the region in technological adoption—from AI-based diagnostics and smart wearable integrations to robotic surgery and machine learning for predictive care.
+        </p>
+        <p class="text-justify">
+          Our Hospital Information System (HIS) streamlines everything—from patient admission to discharge—ensuring seamless experience and zero data error.
+        </p>
+        <p class="text-justify">
+          With continuous investments in innovation labs and R&D, we redefine the future of healthcare, making it smarter, faster, and more human.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Init AOS -->
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true,
+    easing: 'ease-in-out',
+  });
+</script>
+
+{% endblock %}

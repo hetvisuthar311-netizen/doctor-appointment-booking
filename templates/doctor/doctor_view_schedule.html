@@ -1,0 +1,42 @@
+{% extends 'doctor/doctor_base.html' %}
+
+{% block content %}
+<div class="page-wrapper">
+  <div class="content">
+    <h4 class="page-title">My Schedule</h4>
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>From Time</th>
+              <th>To Time</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for schedule in schedules %}
+            <tr>
+              <td>{{ schedule.day }}</td>
+              <td>{{ schedule.from_time }}</td>
+              <td>{{ schedule.to_time }}</td>
+              <td>
+  <a href="{{ url_for('doctor_edit_schedule', schedule_id=schedule.id) }}" class="btn btn-sm btn-info">Edit</a>
+
+  <a href="{{ url_for('doctor_delete_schedule', schedule_id=schedule.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure want to delete?')">Delete</a>
+</td>
+
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="3" class="text-center">No schedule added yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

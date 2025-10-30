@@ -1,0 +1,109 @@
+<!-- templates/admin/verify_otp.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0" />
+  <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='admin_assets/assets/img/favicon.ico') }}">
+  <title>Verify Admin OTP</title>
+
+  <!-- Preclinic CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin_assets/assets/css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin_assets/assets/css/font-awesome.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin_assets/assets/css/style.css') }}">
+</head>
+
+<body>
+  <div class="main-wrapper account-wrapper">
+    <div class="account-page">
+      <div class="account-center">
+        <div class="account-box">
+
+          <form id="verifyOtpForm">
+            <div class="account-logo text-center">
+              <a href="#"><img src="{{ url_for('static', filename='admin_assets/assets/img/logo-dark.png') }}" alt="Logo" /></a>
+            </div>
+
+            <h4 class="text-center mb-4">Verify OTP</h4>
+
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div class="text-center mb-3">
+                  {% for message in messages %}
+                    <p style="color: green; font-size: 18px;">{{ message }}</p>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <div class="form-group">
+              <label for="otp">Enter 6-digit OTP</label>
+              <input type="text" class="form-control" id="otp" maxlength="6" >
+            </div>
+
+            <div id="otpMessage" class="text-danger mt-2 text-center" style="font-size: 16px;"></div>
+
+            <div class="form-group text-center" style="margin-top: 30px;">
+              <button type="submit" class="btn btn-primary account-btn">Verify</button>
+            </div>
+
+            <div class="text-center mt-3">
+              <a href="{{ url_for('admin_login') }}" class="text-primary" style="text-decoration: underline; font-size: 16px;">
+                ← Back to Login
+              </a>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="{{ url_for('static', filename='admin_assets/assets/js/jquery-3.2.1.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='admin_assets/assets/js/popper.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='admin_assets/assets/js/bootstrap.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='admin_assets/assets/js/app.js') }}"></script>
+
+  <!-- AJAX OTP Verify Script -->
+  <script>
+    document.getElementById("verifyOtpForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const otp = document.getElementById("otp").value.trim();
+      const msg = document.getElementById("otpMessage");
+      msg.textContent = "";
+
+      if (!otp || otp.length !== 6 || !/^\d{6}$/.test(otp)) {
+        msg.textContent = "Please enter a valid 6-digit OTP.";
+        msg.classList.add("text-danger");
+        return;
+      }
+
+      try {
+        const res = await fetch("/admin/admin_verify_otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ otp })
+        });
+
+        const result = await res.json();
+        if (result.success) {
+          msg.textContent = result.message;
+          msg.classList.remove("text-danger");
+          msg.classList.add("text-success");
+          setTimeout(() => {
+            window.location.href = result.redirect;
+          }, 2000);
+        } else {
+          msg.textContent = result.message;
+          msg.classList.add("text-danger");
+        }
+
+      } catch (err) {
+        msg.textContent = "Server error! Please try again.";
+        msg.classList.add("text-danger");
+      }
+    });
+  </script>
+</body>
+</html>

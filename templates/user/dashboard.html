@@ -1,0 +1,401 @@
+  {% extends 'user/base.html' %}
+  {% block content %}
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section light-background">
+
+      <img src="static/user_assets/assets/img/hero-bg.jpg" alt="" data-aos="fade-in">
+
+      <div class="container position-relative">
+
+        <div class="welcome position-relative" data-aos="fade-down" data-aos-delay="100">
+          <h2>Welcome to CityCare Hospital</h2>
+          <p>Your health, our mission — trusted care, always near you.</p>
+
+
+        </div><!-- End Welcome -->
+
+        <div class="content row gy-4">
+          <div class="col-lg-4 d-flex align-items-stretch">
+            <div class="why-box" data-aos="zoom-out" data-aos-delay="200">
+              <h3>Why Choose CityCare?</h3>
+              <p>CityCare is your trusted digital gateway to top-quality private healthcare. Book appointments with certified specialists, avoid long queues, and manage your health effortlessly — anytime, anywhere. Designed for simplicity and security, CityCare ensures that your journey to better health is just a click away.</p>
+
+            </div>
+          </div><!-- End Why Box -->
+
+          <div class="col-lg-8 d-flex align-items-stretch">
+            <div class="d-flex flex-column justify-content-center">
+              <div class="row gy-4">
+
+              <div class="col-xl-4 d-flex align-items-stretch">
+  <div class="icon-box" data-aos="zoom-out" data-aos-delay="600">
+    <i class="bi bi-hospital-fill"></i>
+    <h4>24x7 Emergency Care</h4>
+    <p>Our emergency department is open round the clock with trained specialists and modern facilities to handle all critical cases.</p>
+  </div>
+</div>
+
+
+              <div class="col-xl-4 d-flex align-items-stretch">
+  <div class="icon-box" data-aos="zoom-out" data-aos-delay="700">
+    <i class="bi bi-activity"></i>
+    <h4>Advanced Diagnostic Labs</h4>
+    <p>Equipped with state-of-the-art diagnostic labs and imaging technology for accurate and timely health assessments.</p>
+  </div>
+</div>
+
+
+  <div class="col-xl-4 d-flex align-items-stretch">
+  <div class="icon-box" data-aos="zoom-out" data-aos-delay="800">
+    <i class="bi bi-hospital"></i>
+    <h4>Inpatient & ICU Services</h4>
+    <p>Comfortable patient rooms, intensive care units, and a dedicated medical team ensure seamless recovery and continuous monitoring.</p>
+  </div>
+</div>
+
+
+              </div>
+            </div>
+          </div>
+        </div><!-- End  Content-->
+
+      </div>
+
+    </section><!-- /Hero Section -->
+
+<section class="py-5 bg-light">
+  <div class="container" data-aos="zoom-out" data-aos-delay="600">
+    <div class="text-center mb-5" data-aos="zoom-out" data-aos-delay="700">
+      <h2 class="fw-bold" >Our Services</h2>
+      <p class="text-muted fs-5">We provide a wide range of healthcare services designed to support your well-being at every step.</p>
+    </div>
+
+    <div class="row g-4">
+      
+      <div class="col-md-6 col-lg-4" data-aos="zoom-out" data-aos-delay="200">
+        <div class="service-card shadow-sm p-4 text-center h-100">
+          <i class="bi bi-calendar-check text-primary fs-1 mb-3"></i>
+          <h5 class="fw-semibold">Online Appointment Booking</h5>
+          <p class="text-muted">Schedule appointments with doctors in just a few clicks. No waiting lines, no hassle—get instant confirmation and reminders.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="zoom-out" data-aos-delay="300">
+        <div class="service-card shadow-sm p-4 text-center h-100">
+          <i class="bi bi-hospital text-success fs-1 mb-3"></i>
+          <h5 class="fw-semibold">General OPD Services</h5>
+          <p class="text-muted">Walk in or book a visit to our OPD and consult with qualified general physicians for everyday health concerns.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="zoom-out" data-aos-delay="400">
+        <div class="service-card shadow-sm p-4 text-center h-100">
+          <i class="bi bi-heart-pulse text-danger fs-1 mb-3"></i>
+          <h5 class="fw-semibold">Specialist Consultations</h5>
+          <p class="text-muted">Our expert specialists in cardiology, neurology, pediatrics and more offer dedicated diagnosis and treatment plans.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4"data-aos="zoom-out" data-aos-delay="500">
+  <div class="service-card shadow-sm p-4 text-center h-100">
+    <i class="bi bi-eyedropper text-warning fs-1 mb-3"></i>
+    <h5 class="fw-semibold">Diagnostic Lab Services</h5>
+    <p class="text-muted">From blood tests to X-rays, our advanced diagnostic labs ensure accurate results with quick turnaround times for timely treatment.</p>
+  </div>
+</div>
+
+
+<div class="col-md-6 col-lg-4" data-aos="zoom-out" data-aos-delay="600">
+  <div class="service-card shadow-sm p-4 text-center h-100">
+    <i class="bi bi-truck fs-1 text-danger fs-1 mb-3"></i>
+    <h5 class="fw-semibold">Emergency & 24x7 Care</h5>
+    <p class="text-muted">Our dedicated emergency unit operates round the clock with critical care support for immediate and life-saving treatments.</p>
+  </div>
+</div>
+
+<div class="col-md-6 col-lg-4" data-aos="zoom-out" data-aos-delay="700">
+  <div class="service-card shadow-sm p-4 text-center h-100">
+    <i class="bi bi-clipboard2-pulse text-info fs-1 mb-3"></i>
+    <h5 class="fw-semibold">Health Packages & Checkups</h5>
+    <p class="text-muted">Choose from comprehensive health packages designed for preventive care, tailored to age, lifestyle, and medical history.</p>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<style>
+.service-card {
+  position: relative;
+  border-radius: 16px;
+  background-color: #fff;
+  overflow: hidden;
+  border: 1px solid #dee2e6;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.service-card i,
+.service-card h5,
+.service-card p {
+  transition: color 0.4s ease;
+}
+
+.service-card:hover {
+  background-color:rgb(17, 95, 212); /* Dark Blue */
+}
+
+.service-card:hover i,
+.service-card:hover h5,
+.service-card:hover p {
+  color: #fff !important;
+}
+</style>
+
+
+<!-- Add AOS CSS in your <head> if not already added -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-5" data-aos="fade-down" data-aos-delay="100">Frequently Asked Questions</h2>
+
+    <div class="accordion" id="faqAccordion">
+
+      <div class="accordion-item" data-aos="fade-up" data-aos-delay="150">
+        <h2 class="accordion-header" id="faqHeadingOne">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
+            🕐 What are the OPD timings?
+          </button>
+        </h2>
+        <div id="faqCollapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Our OPD is open from <strong>9:00 AM to 8:00 PM</strong>, Monday to Saturday. Sunday emergency services are available.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-aos="fade-up" data-aos-delay="250">
+        <h2 class="accordion-header" id="faqHeadingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
+            📅 Do I need to book an appointment in advance?
+          </button>
+        </h2>
+        <div id="faqCollapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Yes, it’s recommended to book online for faster service and guaranteed slot. However, walk-ins are also accepted based on availability.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-aos="fade-up" data-aos-delay="350">
+        <h2 class="accordion-header" id="faqHeadingThree">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
+            🚑 Is 24x7 emergency care available?
+          </button>
+        </h2>
+        <div id="faqCollapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Yes, our emergency unit is operational 24/7 with dedicated doctors and ICU facilities.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-aos="fade-up" data-aos-delay="450">
+        <h2 class="accordion-header" id="faqHeadingFour">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFour" aria-expanded="false" aria-controls="faqCollapseFour">
+            🏥 Do you accept insurance or cashless claims?
+          </button>
+        </h2>
+        <div id="faqCollapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Absolutely! We are empanelled with most major insurance providers. Cashless treatment is available upon approval.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-aos="fade-up" data-aos-delay="550">
+        <h2 class="accordion-header" id="faqHeadingFive">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFive" aria-expanded="false" aria-controls="faqCollapseFive">
+            🧾 How do I get my test reports?
+          </button>
+        </h2>
+        <div id="faqCollapseFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Test reports are available both physically at our helpdesk and online via patient portal. You’ll be notified via SMS/Email.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Add AOS JS just before closing body tag -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 700,      // animation duration in ms
+    easing: 'ease-in-out',
+    once: true          // animation only once on scroll
+  });
+</script>
+
+
+
+
+<!-- Bootstrap CSS (usually already included) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap JS (for accordion functionality) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<!-- Add AOS CSS in <head> if not added yet -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+<div class="container my-5">
+  <h2 class="text-center mb-4" data-aos="fade-down" data-aos-delay="100" data-aos-easing="ease-out-cubic">What Our Patients Say</h2>
+  <div class="row">
+
+    <!-- Review 1 -->
+    <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="150" data-aos-easing="ease-out-cubic">
+      <div class="card shadow-lg rounded">
+        {#<img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Patient 1" />#}
+        <div class="card-body">
+          <h5 class="card-title">Riya Sharma</h5>
+          <p class="card-text">"Very professional and caring doctors. My appointment was on time and everything was well organized."</p>
+          <p class="text-warning fs-5">★★★★★</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review 2 -->
+    <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="300" data-aos-easing="ease-out-cubic">
+      <div class="card shadow-lg rounded">
+        <!--img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Patient 2" /-->
+        <div class="card-body">
+          <h5 class="card-title">Amit Patel</h5>
+          <p class="card-text">"Clean hospital, friendly staff. The doctor took time to explain everything in detail."</p>
+          <p class="text-warning fs-5">★★★★☆</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review 3 -->
+    <div class="col-md-4" data-aos="zoom-in-up" data-aos-delay="450" data-aos-easing="ease-out-cubic">
+      <div class="card shadow-lg rounded">
+        <!--img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Patient 3" /-->
+        <div class="card-body">
+          <h5 class="card-title">Neha Verma</h5>
+          <p class="card-text">"I felt very comfortable. Booking was easy and quick, and the doctor was kind and helpful."</p>
+          <p class="text-warning fs-5">★★★★★</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Add AOS JS before closing </body> -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 900,
+    easing: 'ease-out-cubic',
+    once: true,
+    mirror: false
+  });
+</script>
+
+
+
+<!-- Add AOS CSS in <head> -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+<div class="card mt-5 shadow-lg border-0 rounded-4" data-aos="zoom-in" data-aos-delay="100" data-aos-easing="ease-out-cubic">
+  <div class="card-body p-5">
+    <h3 class="card-title text-center mb-4 text-primary fw-bold" data-aos="fade-down" data-aos-delay="200">
+      📝 Leave a Review
+    </h3>
+    <form method="POST" id="reviewForm">
+
+      <div class="form-floating mb-4" data-aos="fade-up" data-aos-delay="300">
+        <input type="text" name="name" id="name" class="form-control rounded-3 shadow-sm" placeholder="Your Name" required>
+        <label for="name">Your Name</label>
+      </div>
+
+      <div class="form-floating mb-4" data-aos="fade-up" data-aos-delay="400">
+        <select name="rating" id="rating" class="form-select rounded-3 shadow-sm" required>
+          <option value="" disabled selected>Select Rating</option>
+          <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+          <option value="4">⭐⭐⭐⭐ (4)</option>
+          <option value="3">⭐⭐⭐ (3)</option>
+          <option value="2">⭐⭐ (2)</option>
+          <option value="1">⭐ (1)</option>
+        </select>
+        <label for="rating">Rating</label>
+      </div>
+
+      <div class="form-floating mb-4" data-aos="fade-up" data-aos-delay="500">
+        <textarea name="comment" id="comment" class="form-control rounded-3 shadow-sm" placeholder="Your Feedback" style="height: 120px" required></textarea>
+        <label for="comment">Your Feedback</label>
+      </div>
+
+      <div class="text-center" data-aos="zoom-in" data-aos-delay="600">
+        <button type="submit" class="btn btn-primary px-4 py-2 rounded-pill fw-semibold">
+          Submit Review ✉️
+        </button>
+      </div>
+
+      <div id="message" style="text-align: center; color: green; font-size: 17px; margin-top: 10px; font-weight: 600;" data-aos="fade-in" data-aos-delay="700"></div>
+
+    </form>
+  </div>
+</div>
+
+<!-- Add AOS JS just before closing </body> -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    easing: 'ease-out-cubic',
+    once: true,
+  });
+</script>
+
+
+
+
+<script>
+document.getElementById("reviewForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const rating = document.getElementById("rating").value;
+  const comment = document.getElementById("comment").value;
+  const message = document.getElementById("message");
+
+  const res = await fetch("/user/submit_review", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ name, rating, comment })
+  });
+
+  const data = await res.json();
+  message.textContent = data.message;
+});
+</script>
+
+
+
+
+
+
+  {% endblock %}

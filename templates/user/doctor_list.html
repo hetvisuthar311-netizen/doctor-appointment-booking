@@ -1,0 +1,73 @@
+{% extends 'user/base.html' %}
+{% block content %}
+
+<!-- AOS CDN -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<div class="container py-5">
+  <h2 class="text-center mb-5 fw-bold text-primary" data-aos="zoom-in">Our Expert Doctors</h2>
+
+  <div class="row g-4">
+    {% for doc in doctors %}
+    <div class="col-md-6" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+      <div class="p-4 bg-light border rounded-4 shadow-sm doctor-card d-flex flex-column justify-content-between h-100">
+
+        <!-- Doctor Info -->
+        <div class="doctor-info mb-3">
+          <h4 class="text-primary fw-bold mb-3" style="font-size: 1.5rem;">👨‍⚕️ {{ doc.name }}</h4>
+          <ul class="list-unstyled" style="font-size: 1.1rem; color: #555;">
+            <li><strong>Specialization:</strong> {{ doc.specialization }}</li>
+            <li><strong>Department:</strong> {{ doc.department_name or 'N/A' }}</li>
+            <li><strong>Experience:</strong> {{ doc.experience }} years</li>
+            <li><strong>Phone:</strong> {{ doc.phone }}</li>
+          </ul>
+        </div>
+
+        <!-- Book Button -->
+        <div class="text-end">
+          <a href="{{url_for('doctor_schedule' , doctor_id = doc.doctor_id)}}"
+             class="btn btn-gradient px-4 py-2 rounded-pill fw-semibold">View & Book</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- AOS Script -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 900,
+    once: true
+  });
+</script>
+
+<style>
+  .doctor-card {
+    transition: all 0.3s ease;
+    background-color: #fdfdfd;
+  }
+  .doctor-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(-6px);
+    border-color: #0d6efd30;
+  }
+
+  .btn-gradient {
+    background: linear-gradient(45deg, #0d6efd, #5c9eff);
+    color: white;
+    border: none;
+    transition: 0.3s ease;
+  }
+  .btn-gradient:hover {
+    background: linear-gradient(45deg, #0a58ca, #4d8bff);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  }
+
+  h2 {
+    font-size: 2.4rem;
+  }
+</style>
+
+{% endblock %}

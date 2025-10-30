@@ -1,0 +1,45 @@
+{% extends "user/base.html" %}
+{% block content %}
+
+<!-- AOS Animation Library -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Custom CSS for Hover Effect -->
+<style>
+    .dept-card {
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .dept-card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4" data-aos="fade-down">Our Departments</h2>
+    <div class="row">
+        {% for dept in department %}
+        <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="{{ loop.index * 100 }}">
+            <div class="card dept-card h-100 shadow rounded-4">
+                <img src="{{ url_for('static', filename='uploads/' ~ dept.image) }}" class="card-img-top rounded-top-4" style="height: 250px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">{{ dept.name }}</h5>
+                    <p class="card-text text-muted">{{ dept.description }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Init AOS -->
+<script>
+    AOS.init({
+        duration: 1000,
+        once: true
+    });
+</script>
+
+{% endblock %}

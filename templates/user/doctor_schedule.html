@@ -1,0 +1,151 @@
+{% extends 'user/base.html' %}
+{% block content %}
+
+<!-- AOS Animation CSS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+<div class="container py-5">
+
+  <!-- Schedule Section -->
+  <h2 class="text-center mb-5 fw-bold text-primary" data-aos="zoom-in">Doctor's Weekly Schedule</h2>
+
+  {% if schedule %}
+  <div class="table-responsive" data-aos="fade-up" data-aos-delay="100">
+    <table class="table table-bordered table-hover text-center shadow rounded-4 overflow-hidden">
+      <thead class="table-primary">
+        <tr>
+          <th class="bg-primary text-white">Day</th>
+          <th class="bg-primary text-white">From Time</th>
+          <th class="bg-primary text-white">To Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in schedule %}
+        <tr data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+          <td>{{ s.day }}</td>
+          <td>{{ s.from_time }}</td>
+          <td>{{ s.to_time }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="alert alert-warning text-center shadow mt-4" role="alert" data-aos="fade-down">
+    Schedule not available for this doctor.
+  </div>
+  {% endif %}
+
+  <!-- Appointment Form -->
+  <div class="mt-5" data-aos="fade-up" data-aos-delay="200">
+    <h3 class="text-center fw-bold text-success mb-4">Book an Appointment</h3>
+    <form action="{{ url_for('book_appointment', doctor_id=doctor_id) }}" method="POST" class="p-4 border rounded-4 shadow bg-white">
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="fade-right" data-aos-delay="300">
+          <label class="form-label fw-semibold">Your Name</label>
+          <input type="text" name="name" class="form-control form-control-lg rounded-3" placeholder="Enter your name" required>
+        </div>
+        <div class="col-md-6" data-aos="fade-left" data-aos-delay="300">
+          <label class="form-label fw-semibold">Phone Number</label>
+          <input type="text" name="phone" class="form-control form-control-lg rounded-3" placeholder="Enter your phone" required>
+        </div>
+
+        <div class="col-md-6" data-aos="fade-right" data-aos-delay="400">
+          <label class="form-label fw-semibold">Appointment Date</label>
+          <select name="date" id="date" class="form-select form-select-lg rounded-3" required>
+            <option value="">Select Date</option>
+          </select>
+        </div>
+
+        <div class="col-md-6" data-aos="fade-left" data-aos-delay="400">
+          <label class="form-label fw-semibold">Time Slot</label>
+          <select name="time" id="time" class="form-select form-select-lg rounded-3" required>
+            <option value="">Select Time</option>
+          </select>
+        </div>
+
+         <!-- Message -->
+    <div class="col-12" data-aos="fade-left" data-aos-delay="400">
+      <label class="form-label fw-semibold">Message (Optional)</label>
+      <textarea name="message" class="form-select form-select-lg rounded-3" rows="4" placeholder="Write symptoms or reason for visit..."></textarea>
+    </div>
+
+        <div class="col-12 text-center mt-3" data-aos="zoom-in" data-aos-delay="500">
+          <button type="submit" class="btn btn-primary px-5 py-2 fw-semibold rounded-pill shadow">
+            <i class="bi bi-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+</div>
+
+<!-- AOS Animation Script -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+
+  const schedule = {{ schedule | tojson }};
+  const dateSelect = document.getElementById('date');
+  const timeSelect = document.getElementById('time');
+
+  const generateAvailableDates = () => {
+    const today = new Date();
+    for (let i = 0; i < 14; i++) {
+      const date = new Date();
+      date.setDate(today.getDate() + i);
+      const weekday = date.toLocaleDateString('en-US', { weekday: 'long' });
+
+      if (schedule.some(s => s.day === weekday)) {
+        const option = document.createElement('option');
+        option.value = date.toISOString().split('T')[0];
+        option.text = `${weekday}, ${date.toDateString().slice(4)}`;
+        dateSelect.appendChild(option);
+      }
+    }
+  };
+
+  const convertTo24H = (timeStr) => {
+    const [time, period] = timeStr.split(' ');
+    let [hour, minute] = time.split(':').map(Number);
+    if (period === 'PM' && hour !== 12) hour += 12;
+    if (period === 'AM' && hour === 12) hour = 0;
+    return { hour, minute };
+  };
+
+  dateSelect.addEventListener('change', function () {
+    timeSelect.innerHTML = '<option value="">Select Time</option>';
+    const selectedDate = new Date(this.value);
+    const weekday = selectedDate.toLocaleDateString('en-US', { weekday: 'long' });
+
+    const daySchedule = schedule.find(s => s.day === weekday);
+    if (!daySchedule) return;
+
+    const from = convertTo24H(daySchedule.from_time);
+    const to = convertTo24H(daySchedule.to_time);
+
+    let current = new Date();
+    current.setHours(from.hour, from.minute);
+    const end = new Date();
+    end.setHours(to.hour, to.minute);
+
+    while (current < end) {
+      const hh = String(current.getHours()).padStart(2, '0');
+      const mm = String(current.getMinutes()).padStart(2, '0');
+      const timeStr = `${hh}:${mm}`;
+      const opt = document.createElement('option');
+      opt.value = timeStr;
+      opt.text = timeStr;
+      timeSelect.appendChild(opt);
+      current.setMinutes(current.getMinutes() + 30);
+    }
+  });
+
+  generateAvailableDates();
+</script>
+
+<!-- Bootstrap Icons (Optional) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+{% endblock %}

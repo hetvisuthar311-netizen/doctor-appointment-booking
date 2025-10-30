@@ -1,0 +1,51 @@
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-inner slimscroll">
+        <div id="sidebar-menu" class="sidebar-menu">
+            <ul>
+                <li class="menu-title">Main</li>
+
+                <!-- Dashboard -->
+                <li class="{% if request.path == url_for('doctor_dashboard') %}active{% endif %}">
+                    <a href="{{ url_for('doctor_dashboard') }}">
+                        <i class="fa fa-dashboard"></i> <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <!-- Appointments -->
+                <li class="{% if request.path == url_for('doctor_view_appointment') %}active{% endif %}">
+                    <a href="{{ url_for('doctor_view_appointment') }}">
+                        <i class="fa fa-calendar"></i> <span>Appointments</span>
+                    </a>
+                </li>
+
+                <!-- Profile -->
+                <li class="{% if request.path == url_for('doctor_profile') %}active{% endif %}">
+                    <a href="{{ url_for('doctor_profile') }}">
+                        <i class="fa fa-user-md"></i> <span>Profile</span>
+                    </a>
+                </li>
+
+                <!-- Schedule Dropdown -->
+<li class="submenu {% if 'schedule' in request.path %}active{% endif %}">
+  <a href="#"><i class="fa fa-clock-o"></i> <span> Schedule </span> <span class="menu-arrow"></span></a>
+  <ul style="display: block;">
+    <li class="{% if request.path == url_for('doctor_add_schedule') %}active{% endif %}">
+      <a href="{{ url_for('doctor_add_schedule') }}">Add Schedule</a>
+    </li>
+    <li class="{% if request.path == url_for('doctor_view_schedule') %}active{% endif %}">
+      <a href="{{url_for('doctor_view_schedule')}}">View Schedule</a>
+    </li>
+  </ul>
+</li>
+
+
+                <!-- Logout -->
+                <li>
+                    <a href="{{ url_for('doctor_logout') }}">
+                        <i class="fa fa-sign-out"></i> <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

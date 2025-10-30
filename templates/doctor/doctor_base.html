@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0" />
+  <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='doctor_assets/assets/img/favicon.ico') }}">
+  <title>{% block title %}Doctor Dashboard{% endblock %}</title>
+
+  <!-- Fonts and CSS -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='doctor_assets/assets/css/bootstrap.min.css') }}">
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='doctor_assets/assets/css/font-awesome.min.css') }}">
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='doctor_assets/assets/css/style.css') }}">
+
+
+</head>
+
+<body>
+  <div-- class="main-wrapper">
+
+    <!-- Sidebar -->
+    {% include 'doctor/doctor_sidebar.html' %}
+
+    <!--Header-->
+    
+    {% include 'doctor/doctor_header.html '%}
+
+    <!-- Page Content -->
+    <!--div class="page-wrapper">
+      <div class="content"-->
+    
+        {% block content %}{% endblock %}
+      <!--/div-->
+    <!--/div-->
+
+  </div>
+
+  <div class="sidebar-overlay" data-reff=""></div>
+
+  <!-- JS Files -->
+  <script src="{{ url_for('static', filename='doctor_assets/assets/js/jquery-3.2.1.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='doctor_assets/assets/js/popper.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='doctor_assets/assets/js/bootstrap.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='doctor_assets/assets/js/jquery.slimscroll.js') }}"></script>
+  <script src="{{ url_for('static', filename='doctor_assets/assets/js/Chart.bundle.js') }}"></script>
+  <script src="{{ url_for('static', filename='doctor_assets/assets/js/chart.js') }}"></script>
+  <script src="{{ url_for('static', filename='doctor_assets/assets/js/app.js') }}"></script>
+</body>
+
+</html>
